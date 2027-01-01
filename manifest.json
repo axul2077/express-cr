@@ -1,23 +1,23 @@
 {
-  "id": "/express-cr/",
+  "id": "express-cr-pwa",
   "name": "Expres CR GPS",
   "short_name": "Expres CR",
   "description": "Odometro GPS por metros y calculadora de tarifas expres en Costa Rica",
-  "start_url": "/express-cr/index.html",
-  "scope": "/express-cr/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "./icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon.png",
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -25,10 +25,18 @@
   ],
   "screenshots": [
     {
-      "src": "icon.png",
+      "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "form_factor": "narrow"
+      "form_factor": "narrow",
+      "label": "Pantalla principal de Expres CR GPS"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Escritorio Expres CR GPS"
     }
   ]
 }
