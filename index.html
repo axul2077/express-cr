@@ -10,14 +10,14 @@
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
-    <title>Expr茅s CR GPS</title>
+    <title>Expres CR GPS</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: #f1f5f9; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
         header { background-color: #0f172a; color: #ffffff; padding: 14px 16px; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
         .header-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
         .brand { display: flex; align-items: center; gap: 10px; }
-        .brand-icon { background: #33ccff; color: #0f172a; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; }
+        .brand-icon { background: #33ccff; color: #0f172a; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .brand-title { font-size: 18px; font-weight: 800; }
         .brand-title span { color: #33ccff; }
         .brand-sub { font-size: 11px; color: #94a3b8; }
@@ -37,9 +37,9 @@
         @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
 
         label { display: block; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 5px; }
-        .input-wrap { position: relative; }
-        .input-prefix { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-weight: 800; color: #64748b; }
-        input[type="number"] { width: 100%; padding: 12px 12px 12px 28px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; font-weight: 800; color: #0f172a; outline: none; }
+        .input-wrap { position: relative; display: flex; align-items: center; }
+        .input-prefix { position: absolute; left: 14px; font-weight: 800; font-size: 16px; color: #64748b; pointer-events: none; }
+        input[type="number"] { width: 100%; padding: 12px 12px 12px 38px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; font-weight: 800; color: #0f172a; outline: none; }
         input[type="number"]:focus { border-color: #2563eb; background: #ffffff; }
 
         .rule-box { margin-top: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; font-size: 12px; color: #475569; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
@@ -48,7 +48,7 @@
         .btn { border: none; border-radius: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.1s, opacity 0.15s; font-size: 14px; padding: 14px 16px; user-select: none; }
         .btn:active { transform: scale(0.97); }
         .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-        .btn-waze { background: #33ccff; color: #0f172a; padding: 8px 14px; font-size: 13px; text-decoration: none; }
+        .btn-waze { background: #33ccff; color: #0f172a; padding: 9px 14px; font-size: 13px; text-decoration: none; }
         .btn-green { background: #10b981; color: #052e16; width: 100%; font-size: 15px; }
         .btn-amber { background: #f59e0b; color: #451a03; width: 100%; font-size: 15px; }
         .btn-blue { background: #2563eb; color: #ffffff; width: 100%; font-size: 15px; }
@@ -60,14 +60,14 @@
         .odo-left { border-right: 1px solid #1e293b; padding-right: 12px; }
         .odo-right { padding-left: 12px; text-align: right; display: flex; flex-direction: column; justify-content: center; }
         .odo-label { font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
-        .odo-val-m { font-size: 34px; font-weight: 900; color: #33ccff; line-height: 1.1; margin-top: 4px; }
+        .odo-val-m { font-size: 32px; font-weight: 900; color: #33ccff; line-height: 1.1; margin-top: 4px; }
         .odo-val-m small { font-size: 14px; color: #94a3b8; }
         .odo-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; font-weight: 600; }
-        .odo-val-money { font-size: 30px; font-weight: 900; color: #34d399; line-height: 1.1; margin-top: 4px; }
+        .odo-val-money { font-size: 26px; font-weight: 900; color: #34d399; line-height: 1.15; margin-top: 4px; word-break: break-word; }
         .odo-tramo { font-size: 11px; color: #6ee7b7; margin-top: 4px; font-weight: 600; }
 
         .manual-box { margin-top: 12px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-        .manual-box input { width: 90px; padding: 8px 10px; background: #020617; border: 1px solid #475569; color: #ffffff; text-align: right; font-size: 14px; }
+        .manual-box input { width: 92px; padding: 8px 10px; background: #020617; border: 1px solid #475569; color: #ffffff; text-align: right; font-size: 14px; }
 
         .alert-box { margin-top: 12px; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.5); color: #fde68a; padding: 12px; border-radius: 12px; font-size: 12px; line-height: 1.4; display: none; }
         .odo-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #94a3b8; }
@@ -76,7 +76,7 @@
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .stat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 8px; text-align: center; }
         .stat-card small { display: block; font-size: 11px; color: #64748b; font-weight: 600; }
-        .stat-card strong { display: block; font-size: 17px; font-weight: 900; margin-top: 2px; }
+        .stat-card strong { display: block; font-size: 16px; font-weight: 900; margin-top: 2px; }
 
         .route-card { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
         .route-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #64748b; }
@@ -101,67 +101,79 @@
     <header>
         <div class="header-inner">
             <div class="brand">
-                <div class="brand-icon">馃弽锔�</div>
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="5.5" cy="17.5" r="3.5"/>
+                        <circle cx="18.5" cy="17.5" r="3.5"/>
+                        <path d="M15 6h3l2 5h-6l-2-5z"/>
+                        <path d="M5.5 17.5L9 11h5l4.5 6.5"/>
+                    </svg>
+                </div>
                 <div>
-                    <div class="brand-title">Expr茅s CR <span>GPS</span></div>
+                    <div class="brand-title">Expr&eacute;s CR <span>GPS</span></div>
                     <div class="brand-sub">Medidor por Metros en Vivo</div>
                 </div>
             </div>
             <div class="base-badge">
                 <small>Tarifa Base</small>
-                <strong id="header-tarifa-base">鈧�1,000</strong>
+                <strong id="header-tarifa-base">&#8353;1,000</strong>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- Banner de Instalaci贸n PWA (se muestra si a煤n no est谩 instalada) -->
+        <!-- Banner de Instalacion PWA -->
         <section id="install-banner" class="card hidden" style="background: #eff6ff; border-color: #93c5fd;">
             <div class="row-between">
                 <div style="font-size: 13px; color: #1e3a8a;">
-                    <strong>馃摬 Instalar Expr茅s CR en tu tel茅fono</strong><br>
-                    <span style="font-size: 11px;">脕brela como app nativa con tu 铆cono en pantalla completa.</span>
+                    <strong>Instalar Expr&eacute;s CR en tu tel&eacute;fono</strong><br>
+                    <span style="font-size: 11px;">&Aacute;brela como app nativa con tu &iacute;cono en pantalla completa.</span>
                 </div>
                 <button type="button" id="btn-instalar-pwa" class="btn btn-blue btn-sm" style="width: auto;">Instalar</button>
             </div>
         </section>
 
-        <!-- Configuraci贸n de Tarifas -->
+        <!-- Configuracion de Tarifas -->
         <section class="card">
             <div class="row-between">
-                <div class="section-title">鈿欙笍 Configuraci贸n de Tarifas</div>
+                <div class="section-title">Configuraci&oacute;n de Tarifas</div>
                 <span class="pill-blue">Editable</span>
             </div>
             <div class="grid-2">
                 <div>
-                    <label for="monto-base">Monto Base Inicial (鈧�)</label>
+                    <label for="monto-base">Monto Base Inicial (&#8353;)</label>
                     <div class="input-wrap">
-                        <span class="input-prefix">鈧�</span>
+                        <span class="input-prefix">&#8353;</span>
                         <input type="number" id="monto-base" value="1000" min="0" step="100">
                     </div>
                 </div>
                 <div>
-                    <label for="precio-km">Precio por Kil贸metro (鈧�)</label>
+                    <label for="precio-km">Precio por Kil&oacute;metro (&#8353;)</label>
                     <div class="input-wrap">
-                        <span class="input-prefix">鈧�</span>
+                        <span class="input-prefix">&#8353;</span>
                         <input type="number" id="precio-km" value="500" min="0" step="50">
                     </div>
                 </div>
             </div>
             <div class="rule-box">
-                <span>1er Km: <strong id="label-monto-base">鈧�1,000</strong> 鈥� 2do Km+: +<strong id="label-precio-km">鈧�500</strong>/km</span>
-                <span id="gps-status" class="gps-tag">馃洶锔� Listo para GPS</span>
+                <span>1er Km: <strong id="label-monto-base">&#8353;1,000</strong> &bull; 2do Km+: +<strong id="label-precio-km">&#8353;500</strong>/km</span>
+                <span id="gps-status" class="gps-tag">Listo para GPS</span>
             </div>
         </section>
 
-        <!-- Od贸metro GPS -->
+        <!-- Odometro GPS -->
         <section class="card-dark">
             <div class="row-between">
                 <div class="section-title">
                     <span id="indicador-estado-viaje" class="dot"></span>
-                    <span>Od贸metro por Metros</span>
+                    <span>Od&oacute;metro por Metros</span>
                 </div>
-                <a id="btn-abrir-waze" href="https://waze.com/ul" target="_blank" rel="noopener" class="btn btn-waze">馃殫 Abrir Waze</a>
+                <a id="btn-abrir-waze" href="https://waze.com/ul" target="_blank" rel="noopener" class="btn btn-waze">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                    </svg>
+                    Abrir Waze
+                </a>
             </div>
 
             <div class="odometer-screen">
@@ -172,7 +184,7 @@
                 </div>
                 <div class="odo-right">
                     <div class="odo-label">Total a Cobrar</div>
-                    <div id="live-total" class="odo-val-money">鈧�1,000</div>
+                    <div id="live-total" class="odo-val-money">&#8353;1,000</div>
                     <div id="live-tramo-info" class="odo-tramo">1er km cubierto</div>
                 </div>
             </div>
@@ -184,7 +196,7 @@
             <!-- Ingreso Manual -->
             <div class="manual-box">
                 <div style="font-size: 12px;">
-                    <strong>驴Usas Waze o sin GPS?</strong><br>
+                    <strong>&iquest;Usas Waze o sin GPS?</strong><br>
                     <span style="color: #94a3b8; font-size: 11px;">Escribe los Km del viaje:</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 6px;">
@@ -196,20 +208,20 @@
 
             <!-- Controles Principales -->
             <div class="grid-2">
-                <button type="button" id="btn-iniciar-carrera" class="btn btn-green">鈻� Iniciar Carrera GPS</button>
-                <button type="button" id="btn-finalizar-carrera" class="btn btn-blue" disabled>馃弫 Finalizar y Guardar</button>
+                <button type="button" id="btn-iniciar-carrera" class="btn btn-green">Iniciar Carrera GPS</button>
+                <button type="button" id="btn-finalizar-carrera" class="btn btn-blue" disabled>Finalizar y Guardar</button>
             </div>
 
             <div class="odo-footer">
                 <span id="gps-precision-info">Presiona "Iniciar Carrera GPS" al salir.</span>
                 <div style="display: flex; gap: 10px;">
                     <button type="button" id="btn-simular-100" class="link-btn">+100m</button>
-                    <button type="button" id="btn-reiniciar-odometro" class="link-btn hidden" style="color: #fbbf24;">鈫� Reiniciar</button>
+                    <button type="button" id="btn-reiniciar-odometro" class="link-btn hidden" style="color: #fbbf24;">Reiniciar</button>
                 </div>
             </div>
         </section>
 
-        <!-- Estad铆sticas -->
+        <!-- Estadisticas -->
         <section class="stats-grid">
             <div class="stat-card">
                 <small>Entregas</small>
@@ -221,19 +233,19 @@
             </div>
             <div class="stat-card">
                 <small>Total Ganado</small>
-                <strong id="stat-dinero" style="color: #059669;">鈧�0</strong>
+                <strong id="stat-dinero" style="color: #059669;">&#8353;0</strong>
             </div>
         </section>
 
         <!-- Historial -->
         <section>
             <div class="row-between" style="margin-bottom: 10px;">
-                <div class="section-title">馃搵 Historial de Carreras</div>
+                <div class="section-title">Historial de Carreras</div>
                 <button type="button" id="btn-limpiar-completadas" class="link-btn hidden" style="color: #dc2626;">Limpiar</button>
             </div>
             <div id="lista-rutas">
                 <div id="empty-state" class="card" style="text-align: center; color: #64748b; font-size: 13px;">
-                    No hay carreras registradas todav铆a.
+                    No hay carreras registradas todav&iacute;a.
                 </div>
             </div>
         </section>
@@ -241,6 +253,7 @@
 
     <script>
         (function() {
+            var COLON = '\u20A1';
             var rutas = [];
             try { rutas = JSON.parse(localStorage.getItem('rutas_expres_cr')) || []; } catch (e) { rutas = []; }
 
@@ -260,7 +273,6 @@
 
             function $(id) { return document.getElementById(id); }
 
-            // Detectar prompt nativo de instalaci贸n PWA en Chrome
             window.addEventListener('beforeinstallprompt', function(e) {
                 e.preventDefault();
                 deferredPrompt = e;
@@ -277,7 +289,9 @@
             });
 
             function formatearColones(monto) {
-                return '鈧�' + Math.round(monto).toLocaleString('es-CR');
+                var num = Math.round(monto);
+                var partes = num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                return COLON + partes;
             }
 
             function mostrarNotificacion(mensaje) {
@@ -300,7 +314,7 @@
 
             function actualizarPantallaOdometro() {
                 var kmActuales = metrosRecorridos / 1000;
-                $('live-metros').textContent = Math.round(metrosRecorridos).toLocaleString('es-CR');
+                $('live-metros').textContent = Math.round(metrosRecorridos).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
                 $('live-km').textContent = kmActuales.toFixed(3) + ' km';
                 var totalActual = calcularCosto(kmActuales, tarifaBase, precioPorKm);
                 $('live-total').textContent = formatearColones(totalActual);
@@ -345,11 +359,11 @@
                 var precision = position.coords.accuracy || 999;
                 var velocidad = position.coords.speed;
 
-                $('gps-status').textContent = '馃洶锔� GPS activo (卤' + Math.round(precision) + 'm)';
-                $('gps-precision-info').textContent = 'GPS: ' + lat.toFixed(5) + ', ' + lon.toFixed(5) + ' (卤' + Math.round(precision) + 'm)';
+                $('gps-status').textContent = 'GPS activo (\u00B1' + Math.round(precision) + 'm)';
+                $('gps-precision-info').textContent = 'GPS: ' + lat.toFixed(5) + ', ' + lon.toFixed(5) + ' (\u00B1' + Math.round(precision) + 'm)';
 
                 if (precision > 50) {
-                    $('gps-precision-info').textContent = 'Estabilizando sat茅lite (卤' + Math.round(precision) + 'm)...';
+                    $('gps-precision-info').textContent = 'Estabilizando sat\u00E9lite (\u00B1' + Math.round(precision) + 'm)...';
                     return;
                 }
 
@@ -364,24 +378,36 @@
                     }
                 } else {
                     ultimaPosicionGPS = { lat: lat, lon: lon };
-                    $('gps-precision-info').textContent = 'Punto inicial fijado (卤' + Math.round(precision) + 'm). 隆Avanza!';
+                    $('gps-precision-info').textContent = 'Punto inicial fijado (\u00B1' + Math.round(precision) + 'm). Avanza.';
                 }
             }
 
             function manejarErrorGPS(err) {
-                var msg = 'Activa la Ubicaci贸n (GPS) en tu tel茅fono y dale permiso a Chrome / Expr茅s CR.';
+                var msg = 'Activa la Ubicaci\u00F3n (GPS) en tu tel\u00E9fono y dale permiso a Chrome / Expr\u00E9s CR.';
                 if (err && err.code === 1) {
-                    msg = 'Permiso de ubicaci贸n denegado. Toca el 铆cono del candado/ajustes junto a la barra web y permite Ubicaci贸n.';
+                    msg = 'Permiso de ubicaci\u00F3n denegado. Toca el \u00EDcono de ajustes junto a la barra web y permite Ubicaci\u00F3n.';
                 }
-                $('gps-status').textContent = '鈿狅笍 Revisar GPS';
-                $('gps-precision-info').textContent = 'Sin se帽al o permiso GPS.';
+                $('gps-status').textContent = 'Revisar GPS';
+                $('gps-precision-info').textContent = 'Sin se\u00F1al o permiso GPS.';
                 $('alerta-gps-texto').textContent = msg;
                 $('alerta-gps-box').style.display = 'block';
             }
 
+            function obtenerGeoNativo() {
+                if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Geolocation) {
+                    return window.Capacitor.Plugins.Geolocation;
+                }
+                return null;
+            }
+
             function detenerRastreoGPS() {
-                if (watchIdGPS !== null && navigator.geolocation) {
-                    navigator.geolocation.clearWatch(watchIdGPS);
+                var geoNativo = obtenerGeoNativo();
+                if (watchIdGPS !== null) {
+                    if (geoNativo) {
+                        try { geoNativo.clearWatch({ id: watchIdGPS }); } catch (e) {}
+                    } else if (navigator.geolocation) {
+                        navigator.geolocation.clearWatch(watchIdGPS);
+                    }
                     watchIdGPS = null;
                 }
                 if (intervaloRespaldoGPS !== null) {
@@ -392,12 +418,40 @@
 
             function iniciarRastreoGPS() {
                 detenerRastreoGPS();
+                $('gps-status').textContent = 'Conectando GPS...';
+                $('gps-precision-info').textContent = 'Buscando se\u00F1al sat\u00E9lite...';
+
+                var geoNativo = obtenerGeoNativo();
+                if (geoNativo) {
+                    geoNativo.requestPermissions().then(function(perm) {
+                        if (perm && perm.location === 'denied') {
+                            manejarErrorGPS({ code: 1 });
+                            return;
+                        }
+                        geoNativo.getCurrentPosition({ enableHighAccuracy: true, timeout: 10000 })
+                            .then(procesarNuevaPosicionGPS)
+                            .catch(manejarErrorGPS);
+
+                        geoNativo.watchPosition({ enableHighAccuracy: true, timeout: 10000 }, function(pos, err) {
+                            if (err) manejarErrorGPS(err);
+                            else if (pos) procesarNuevaPosicionGPS(pos);
+                        }).then(function(id) { watchIdGPS = id; });
+
+                        intervaloRespaldoGPS = setInterval(function() {
+                            if (carreraActiva && !carreraPausada) {
+                                geoNativo.getCurrentPosition({ enableHighAccuracy: true, timeout: 8000 })
+                                    .then(procesarNuevaPosicionGPS)
+                                    .catch(function() {});
+                            }
+                        }, 2500);
+                    }).catch(manejarErrorGPS);
+                    return;
+                }
+
                 if (!navigator.geolocation) {
                     manejarErrorGPS({ code: 2 });
                     return;
                 }
-                $('gps-status').textContent = '鈴� Conectando GPS...';
-                $('gps-precision-info').textContent = 'Buscando se帽al sat茅lite...';
 
                 var opts = { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 };
                 navigator.geolocation.getCurrentPosition(procesarNuevaPosicionGPS, manejarErrorGPS, opts);
@@ -417,23 +471,30 @@
 
                 if (!carreraActiva) {
                     dot.className = 'dot';
-                    btnIni.textContent = '鈻� Iniciar Carrera GPS';
+                    btnIni.textContent = 'Iniciar Carrera GPS';
                     btnIni.className = 'btn btn-green';
                     btnFin.disabled = true;
                     btnRei.classList.add('hidden');
                 } else if (carreraPausada) {
                     dot.className = 'dot dot-paused';
-                    btnIni.textContent = '鈻� Reanudar GPS';
+                    btnIni.textContent = 'Reanudar GPS';
                     btnIni.className = 'btn btn-green';
                     btnFin.disabled = false;
                     btnRei.classList.remove('hidden');
                 } else {
                     dot.className = 'dot dot-active';
-                    btnIni.textContent = '鈴� Pausar Carrera';
+                    btnIni.textContent = 'Pausar Carrera';
                     btnIni.className = 'btn btn-amber';
                     btnFin.disabled = false;
                     btnRei.classList.remove('hidden');
                 }
+            }
+
+            function obtenerHoraActual() {
+                var d = new Date();
+                var h = d.getHours();
+                var m = d.getMinutes();
+                return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
             }
 
             function guardarYRenderizar() {
@@ -452,10 +513,10 @@
                             card.className = 'route-card';
                             card.innerHTML =
                                 '<div class="route-top">' +
-                                    '<span class="badge-green">#' + (rutas.length - idx) + ' 鈥� ' + ruta.horaCreacion + '</span>' +
+                                    '<span class="badge-green">#' + (rutas.length - idx) + ' - ' + ruta.horaCreacion + '</span>' +
                                     '<span>' + ruta.metros + ' m (' + ruta.distancia + ' km)</span>' +
                                 '</div>' +
-                                '<div class="route-title">馃弽锔� ' + ruta.destino + '</div>' +
+                                '<div class="route-title">' + ruta.destino + '</div>' +
                                 '<div class="route-bottom">' +
                                     '<div class="route-price">' + formatearColones(ruta.total) + '</div>' +
                                     '<div style="display:flex; gap:6px;">' +
@@ -465,7 +526,7 @@
                                 '</div>';
 
                             card.querySelector('.btn-copy').addEventListener('click', function() {
-                                var txt = '*Detalle de Env铆o Expr茅s*\n馃搷 ' + ruta.destino + '\n馃洠锔� Distancia: ' + ruta.metros + ' m (' + ruta.distancia + ' km)\n馃挵 *Total: ' + formatearColones(ruta.total) + '*';
+                                var txt = '*Detalle de Env\u00EDo Expr\u00E9s*\nRuta: ' + ruta.destino + '\nDistancia: ' + ruta.metros + ' m (' + ruta.distancia + ' km)\n*Total: ' + formatearColones(ruta.total) + '*';
                                 var ta = document.createElement('textarea');
                                 ta.value = txt;
                                 document.body.appendChild(ta);
@@ -519,13 +580,13 @@
             $('btn-calcular-manual').addEventListener('click', function() {
                 var km = parseFloat($('input-km-manual').value);
                 if (isNaN(km) || km < 0) {
-                    mostrarNotificacion('Escribe una distancia v谩lida en km');
+                    mostrarNotificacion('Escribe una distancia v\u00E1lida en km');
                     return;
                 }
                 if (!carreraActiva) {
                     carreraActiva = true;
                     carreraPausada = true;
-                    horaInicioCarrera = new Date().toLocaleTimeString('es-CR', { hour: '2-digit', minute: '2-digit' });
+                    horaInicioCarrera = obtenerHoraActual();
                 }
                 metrosRecorridos = Math.round(km * 1000);
                 actualizarPantallaOdometro();
@@ -538,7 +599,7 @@
                     carreraActiva = true;
                     carreraPausada = false;
                     if (metrosRecorridos === 0) {
-                        horaInicioCarrera = new Date().toLocaleTimeString('es-CR', { hour: '2-digit', minute: '2-digit' });
+                        horaInicioCarrera = obtenerHoraActual();
                     }
                     ultimaPosicionGPS = null;
                     actualizarBotonesOdometro();
@@ -548,7 +609,7 @@
                     carreraPausada = true;
                     detenerRastreoGPS();
                     actualizarBotonesOdometro();
-                    mostrarNotificacion('Od贸metro en pausa');
+                    mostrarNotificacion('Od\u00F3metro en pausa');
                 } else {
                     carreraPausada = false;
                     actualizarBotonesOdometro();
@@ -561,7 +622,7 @@
                 if (!carreraActiva) {
                     carreraActiva = true;
                     carreraPausada = true;
-                    horaInicioCarrera = new Date().toLocaleTimeString('es-CR', { hour: '2-digit', minute: '2-digit' });
+                    horaInicioCarrera = obtenerHoraActual();
                     actualizarBotonesOdometro();
                 }
                 metrosRecorridos += 100;
@@ -575,11 +636,11 @@
                 metrosRecorridos = 0;
                 ultimaPosicionGPS = null;
                 $('alerta-gps-box').style.display = 'none';
-                $('gps-status').textContent = '馃洶锔� Listo para GPS';
+                $('gps-status').textContent = 'Listo para GPS';
                 $('gps-precision-info').textContent = 'Presiona "Iniciar Carrera GPS" al salir.';
                 actualizarPantallaOdometro();
                 actualizarBotonesOdometro();
-                mostrarNotificacion('Od贸metro reiniciado a 0 m');
+                mostrarNotificacion('Od\u00F3metro reiniciado a 0 m');
             });
 
             $('btn-finalizar-carrera').addEventListener('click', function() {
@@ -587,7 +648,7 @@
                 var mFinal = Math.round(metrosRecorridos);
                 var kmFinal = parseFloat((metrosRecorridos / 1000).toFixed(3));
                 var totalFinal = calcularCosto(kmFinal, tarifaBase, precioPorKm);
-                var horaFin = new Date().toLocaleTimeString('es-CR', { hour: '2-digit', minute: '2-digit' });
+                var horaFin = obtenerHoraActual();
 
                 rutas.unshift({
                     id: Date.now().toString(),
@@ -602,7 +663,7 @@
                 carreraPausada = false;
                 metrosRecorridos = 0;
                 ultimaPosicionGPS = null;
-                $('gps-status').textContent = '馃洶锔� Listo para GPS';
+                $('gps-status').textContent = 'Listo para GPS';
                 $('gps-precision-info').textContent = 'Presiona "Iniciar Carrera GPS" al salir.';
                 actualizarPantallaOdometro();
                 actualizarBotonesOdometro();
