@@ -11,13 +11,13 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2972/2972185.png",
+      "src": "https://axul2077.github.io/express-cr/icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2972/2972185.png",
+      "src": "https://axul2077.github.io/express-cr/icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -25,7 +25,7 @@
   ],
   "screenshots": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2972/2972185.png",
+      "src": "https://axul2077.github.io/express-cr/icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow"
