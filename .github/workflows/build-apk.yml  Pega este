@@ -37,10 +37,14 @@ jobs:
               cp icon.png android/app/src/main/res/$d/ic_launcher_foreground.png
             done
           fi
-          cd android && ./gradlew assembleDebug
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          ls -lh app/build/outputs/apk/debug/
 
       - name: Subir APK listo
         uses: actions/upload-artifact@v4
         with:
           name: Expres-CR-Nativo
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
