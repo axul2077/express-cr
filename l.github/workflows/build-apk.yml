@@ -1,0 +1,46 @@
+name: Generar APK Nativo Sin Barra
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar archivos
+        uses: actions/checkout@v4
+
+      - name: Configurar Node y Java
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Empaquetar App Nativa (Sin barra web)
+        run: |
+          mkdir -p www
+          cp index.html www/
+          cp icon.png www/ 2>/dev/null || true
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Expres CR" "com.exprescr.gps" --web-dir=www
+          npx cap add android
+          sed -i 's/<\/manifest>/    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" \/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" \/>\n    <queries><package android:name="com.waze" \/><\/queries>\n<\/manifest>/g' android/app/src/main/AndroidManifest.xml
+          if [ -f "icon.png" ]; then
+            for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p android/app/src/main/res/$d
+              cp icon.png android/app/src/main/res/$d/ic_launcher.png
+              cp icon.png android/app/src/main/res/$d/ic_launcher_round.png
+              cp icon.png android/app/src/main/res/$d/ic_launcher_foreground.png
+            done
+          fi
+          cd android && ./gradlew assembleDebug
+
+      - name: Subir APK listo
+        uses: actions/upload-artifact@v4
+        with:
+          name: Expres-CR-Nativo
+          path: android/app/build/outputs/apk/debug/app-debug.apk
