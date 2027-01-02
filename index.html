@@ -56,14 +56,14 @@
         .btn-light { background: #f1f5f9; color: #334155; }
         .btn-red { background: #fef2f2; color: #dc2626; }
 
-        .odometer-screen { display: grid; grid-template-columns: 1fr 1fr; background: #020617; border: 1px solid #1e293b; border-radius: 16px; padding: 16px; margin-top: 14px; }
-        .odo-left { border-right: 1px solid #1e293b; padding-right: 12px; }
-        .odo-right { padding-left: 12px; text-align: right; display: flex; flex-direction: column; justify-content: center; }
-        .odo-label { font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700; }
-        .odo-val-m { font-size: 32px; font-weight: 900; color: #33ccff; line-height: 1.1; margin-top: 4px; }
-        .odo-val-m small { font-size: 14px; color: #94a3b8; }
+        .odometer-screen { display: grid; grid-template-columns: 1fr 1fr; background: #020617; border: 1px solid #1e293b; border-radius: 16px; padding: 14px 12px; margin-top: 14px; gap: 4px; }
+        .odo-left { border-right: 1px solid #1e293b; padding-right: 8px; min-width: 0; }
+        .odo-right { padding-left: 8px; text-align: right; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+        .odo-label { font-size: 10px; text-transform: uppercase; color: #94a3b8; font-weight: 700; letter-spacing: 0.3px; }
+        .odo-val-m { font-size: clamp(22px, 6.5vw, 28px); font-weight: 900; color: #33ccff; line-height: 1.15; margin-top: 4px; white-space: nowrap; }
+        .odo-val-m small { font-size: 13px; color: #94a3b8; font-weight: 700; }
         .odo-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; font-weight: 600; }
-        .odo-val-money { font-size: 26px; font-weight: 900; color: #34d399; line-height: 1.15; margin-top: 4px; word-break: break-word; }
+        .odo-val-money { font-size: clamp(20px, 6vw, 26px); font-weight: 900; color: #34d399; line-height: 1.15; margin-top: 4px; white-space: nowrap; }
         .odo-tramo { font-size: 11px; color: #6ee7b7; margin-top: 4px; font-weight: 600; }
 
         .manual-box { margin-top: 12px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -181,8 +181,8 @@
             <div class="odometer-screen">
                 <div class="odo-left">
                     <div class="odo-label">Recorrido en Vivo</div>
-                    <div class="odo-val-m"><span id="live-metros">0</span> <small>m</small></div>
-                    <div id="live-km" class="odo-sub">0.000 km</div>
+                    <div class="odo-val-m"><span id="live-principal">0</span> <small id="live-unidad">m</small></div>
+                    <div id="live-secundario" class="odo-sub">0.00 km</div>
                 </div>
                 <div class="odo-right">
                     <div class="odo-label">Total a Cobrar</div>
@@ -316,8 +316,18 @@
 
             function actualizarPantallaOdometro() {
                 var kmActuales = metrosRecorridos / 1000;
-                $('live-metros').textContent = Math.round(metrosRecorridos).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-                $('live-km').textContent = kmActuales.toFixed(3) + ' km';
+                var mRedondeados = Math.round(metrosRecorridos);
+
+                if (mRedondeados < 1000) {
+                    $('live-principal').textContent = mRedondeados.toString();
+                    $('live-unidad').textContent = 'm';
+                    $('live-secundario').textContent = kmActuales.toFixed(2) + ' km';
+                } else {
+                    $('live-principal').textContent = kmActuales.toFixed(2);
+                    $('live-unidad').textContent = 'km';
+                    $('live-secundario').textContent = mRedondeados.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' m';
+                }
+
                 var totalActual = calcularCosto(kmActuales, tarifaBase, precioPorKm);
                 $('live-total').textContent = formatearColones(totalActual);
 
@@ -325,8 +335,8 @@
                     var faltan = Math.max(0, Math.round(1000 - metrosRecorridos));
                     $('live-tramo-info').textContent = '1er km (faltan ' + faltan + ' m)';
                 } else {
-                    var extra = Math.round(metrosRecorridos - 1000);
-                    $('live-tramo-info').textContent = '2do km+ (+' + extra + ' m extra)';
+                    var extraKm = ((metrosRecorridos - 1000) / 1000).toFixed(2);
+                    $('live-tramo-info').textContent = '2do km+ (+' + extraKm + ' km extra)';
                 }
             }
 
