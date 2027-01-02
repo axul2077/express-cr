@@ -39,8 +39,8 @@
         label { display: block; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 5px; }
         .input-wrap { position: relative; display: flex; align-items: center; }
         .input-prefix { position: absolute; left: 14px; font-weight: 800; font-size: 16px; color: #64748b; pointer-events: none; }
-        input[type="number"] { width: 100%; padding: 12px 12px 12px 38px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; font-weight: 800; color: #0f172a; outline: none; }
-        input[type="number"]:focus { border-color: #2563eb; background: #ffffff; }
+        .input-wrap input[type="number"] { width: 100%; padding: 12px 12px 12px 38px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; font-weight: 800; color: #0f172a; outline: none; }
+        .input-wrap input[type="number"]:focus { border-color: #2563eb; background: #ffffff; color: #0f172a; }
 
         .rule-box { margin-top: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; font-size: 12px; color: #475569; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
         .gps-tag { font-weight: 700; color: #059669; }
@@ -67,7 +67,9 @@
         .odo-tramo { font-size: 11px; color: #6ee7b7; margin-top: 4px; font-weight: 600; }
 
         .manual-box { margin-top: 12px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-        .manual-box input { width: 92px; padding: 8px 10px; background: #020617; border: 1px solid #475569; color: #ffffff; text-align: right; font-size: 14px; }
+        .manual-box input[type="number"] { color-scheme: dark; width: 100px; padding: 9px 10px; background-color: #020617 !important; border: 2px solid #33ccff; border-radius: 10px; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; caret-color: #33ccff; text-align: right; font-size: 16px; font-weight: 900; outline: none; }
+        .manual-box input[type="number"]::placeholder { color: #94a3b8; -webkit-text-fill-color: #94a3b8; opacity: 1; }
+        .manual-box input[type="number"]:focus { border-color: #34d399; background-color: #020617 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
 
         .alert-box { margin-top: 12px; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.5); color: #fde68a; padding: 12px; border-radius: 12px; font-size: 12px; line-height: 1.4; display: none; }
         .odo-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #94a3b8; }
@@ -383,9 +385,9 @@
             }
 
             function manejarErrorGPS(err) {
-                var msg = 'Activa la Ubicaci\u00F3n (GPS) en tu tel\u00E9fono y dale permiso a Chrome / Expr\u00E9s CR.';
+                var msg = 'Activa la Ubicaci\u00F3n (GPS) en tu tel\u00E9fono y dale permiso a Expr\u00E9s CR.';
                 if (err && err.code === 1) {
-                    msg = 'Permiso de ubicaci\u00F3n denegado. Toca el \u00EDcono de ajustes junto a la barra web y permite Ubicaci\u00F3n.';
+                    msg = 'Permiso de ubicaci\u00F3n denegado. Revisa Ajustes -> Aplicaciones -> Expr\u00E9s CR -> Permisos -> Ubicaci\u00F3n.';
                 }
                 $('gps-status').textContent = 'Revisar GPS';
                 $('gps-precision-info').textContent = 'Sin se\u00F1al o permiso GPS.';
@@ -573,8 +575,16 @@
                 actualizarTarifasGlobales();
             });
 
-            $('btn-abrir-waze').addEventListener('click', function() {
+            $('btn-abrir-waze').addEventListener('click', function(e) {
                 mostrarNotificacion('Abriendo Waze...');
+                var isAndroid = /Android/i.test(navigator.userAgent);
+                if (isAndroid) {
+                    e.preventDefault();
+                    window.location.href = 'waze://?navigate=yes';
+                    setTimeout(function() {
+                        window.location.href = 'https://www.waze.com/ul';
+                    }, 600);
+                }
             });
 
             $('btn-calcular-manual').addEventListener('click', function() {
